@@ -1,0 +1,23 @@
+/Users/vikhas/Documents/ECS235B-project/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://10.0.0.184:8501
+  External URL: http://76.137.209.227:8501
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+2026-05-13 10:27:08.041 Uncaught app execution
+Traceback (most recent call last):
+  File "/Users/vikhas/Documents/ECS235B-project/venv/lib/python3.9/site-packages/streamlit/runtime/scriptrunner/exec_code.py", line 88, in exec_func_with_error_handling
+    result = func()
+  File "/Users/vikhas/Documents/ECS235B-project/venv/lib/python3.9/site-packages/streamlit/runtime/scriptrunner/script_runner.py", line 579, in code_to_exec
+    exec(code, module.__dict__)
+  File "/Users/vikhas/Documents/ECS235B-project/demo/streamlit_app.py", line 69, in <module>
+    def login(email: str, password: str) -> dict | None:
+TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'

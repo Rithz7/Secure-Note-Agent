@@ -1,0 +1,62 @@
+/Users/vikhas/Documents/ECS235B-project/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+INFO:     Started server process [88566]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63234 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63234 - "POST /query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50194 - "GET /socket.io/?EIO=4&transport=polling&t=mt5v2a1d HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /api/events?limit=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /api/events?limit=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /socket.io/?EIO=4&transport=polling&t=mt6zze2q HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /socket.io/?EIO=4&transport=polling&t=mt887v3b HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /api/events?limit=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50196 - "GET /api/events?limit=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50196 - "GET /socket.io/?EIO=4&transport=polling&t=mt8fk5dm HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50196 - "GET /api/events?limit=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /api/events?limit=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /socket.io/?EIO=4&transport=polling&t=mt9f42e8 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50194 - "GET /socket.io/?EIO=4&transport=polling&t=mtayo14q HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50210 - "GET /socket.io/?EIO=4&transport=polling&t=mtetqrtm HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50213 - "GET /socket.io/?EIO=4&transport=polling&t=mtiorm3s HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50216 - "GET /socket.io/?EIO=4&transport=polling&t=mtmjt2ny HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50218 - "GET /socket.io/?EIO=4&transport=polling&t=mtr2bhzd HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50224 - "GET /socket.io/?EIO=4&transport=polling&t=mtvozt2f HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50238 - "GET /socket.io/?EIO=4&transport=polling&t=mu0bngz8 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50251 - "GET /socket.io/?EIO=4&transport=polling&t=mu4yauh0 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50258 - "GET /socket.io/?EIO=4&transport=polling&t=mu9ky8wn HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50260 - "GET /socket.io/?EIO=4&transport=polling&t=mue7n6az HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50262 - "GET /socket.io/?EIO=4&transport=polling&t=muiuba37 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50267 - "GET /socket.io/?EIO=4&transport=polling&t=mungzijf HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50271 - "GET /socket.io/?EIO=4&transport=polling&t=mus3ntmi HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50274 - "GET /socket.io/?EIO=4&transport=polling&t=muwqam8u HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50276 - "GET /socket.io/?EIO=4&transport=polling&t=mv1cycyv HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50294 - "GET /socket.io/?EIO=4&transport=polling&t=mv5zmqii HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50298 - "GET /socket.io/?EIO=4&transport=polling&t=mvambiuc HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50302 - "GET /socket.io/?EIO=4&transport=polling&t=mvf8z8nl HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50306 - "GET /socket.io/?EIO=4&transport=polling&t=mvjvnfsp HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50308 - "GET /socket.io/?EIO=4&transport=polling&t=mvoibggt HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50310 - "GET /socket.io/?EIO=4&transport=polling&t=mvt4ywjq HTTP/1.1" 404 Not Found
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/resource_tracker.py:216: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

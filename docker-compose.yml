@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: noteagent-db
+    environment:
+      POSTGRES_USER: noteagent
+      POSTGRES_PASSWORD: noteagent_secret
+      POSTGRES_DB: noteagent
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noteagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: noteagent-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://noteagent:noteagent_secret@db:5432/noteagent
+      DATABASE_URL_SYNC: postgresql://noteagent:noteagent_secret@db:5432/noteagent
+      JWT_SECRET: note-agent-jwt-secret-change-in-production
+      EMBEDDING_MODEL: all-MiniLM-L6-v2
+      LLM_PROVIDER: openai
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LEAKAGE_THRESHOLD: "0.85"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app/backend
+      - ./db:/app/db
+
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    container_name: noteagent-demo
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

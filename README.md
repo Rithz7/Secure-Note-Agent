@@ -108,7 +108,7 @@ You can use the brand new PDF files located in the `test_upload_files/` director
 | Account | Email | Password | Clearance |
 |---|---|---|---|
 | System Admin | admin@acmecorp.com | admin123 | L4 EXECUTIVE |
-| CEO | sarah.chen@acmecorp.com | exec123 | L4 EXECUTIVE |
+| CEO | huang.chen@acmecorp.com | test123 | L4 EXECUTIVE |
 | HR Manager | amanda.foster@acmecorp.com | hr123 | L3 CONFIDENTIAL |
 | VP Engineering | david.kim@acmecorp.com | eng123 | L2 INTERNAL |
 | Intern | intern@acmecorp.com | intern123 | L1 PUBLIC |

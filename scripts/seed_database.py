@@ -40,6 +40,10 @@ def seed():
     cursor = conn.cursor()
 
     print("🌱 Seeding Note Agent database...")
+    
+    print("  🧹 Clearing existing data...")
+    cursor.execute("TRUNCATE TABLE workspaces, roles, users, document_chunks CASCADE;")
+    conn.commit()
 
     # --- Workspaces ---
     workspaces = {
@@ -53,12 +57,12 @@ def seed():
     workspace_ids = {}
     for key, (name, dept, desc) in workspaces.items():
         wid = str(uuid.uuid4())
-        workspace_ids[key] = wid
         cursor.execute(
             "INSERT INTO workspaces (workspace_id, workspace_name, department, description) "
-            "VALUES (%s, %s, %s, %s) ON CONFLICT (workspace_name) DO NOTHING",
+            "VALUES (%s, %s, %s, %s) ON CONFLICT (workspace_name) DO UPDATE SET department=EXCLUDED.department RETURNING workspace_id",
             (wid, name, dept, desc),
         )
+        workspace_ids[key] = cursor.fetchone()[0]
     print(f"  ✅ Created {len(workspaces)} workspaces")
 
     # --- Roles ---
@@ -77,12 +81,12 @@ def seed():
     role_ids = {}
     for key, (name, max_cl, dept, desc) in roles.items():
         rid = str(uuid.uuid4())
-        role_ids[key] = rid
         cursor.execute(
             "INSERT INTO roles (role_id, role_name, max_clearance, department, description) "
-            "VALUES (%s, %s, %s, %s, %s) ON CONFLICT (role_name) DO NOTHING",
+            "VALUES (%s, %s, %s, %s, %s) ON CONFLICT (role_name) DO UPDATE SET department=EXCLUDED.department RETURNING role_id",
             (rid, name, max_cl, dept, desc),
         )
+        role_ids[key] = cursor.fetchone()[0]
     print(f"  ✅ Created {len(roles)} roles")
 
     # --- Workspace-Role Links ---
@@ -124,17 +128,17 @@ def seed():
     user_ids = {}
     for email, pwd, name, clearance, dept, is_admin, user_roles in users:
         uid = str(uuid.uuid4())
-        user_ids[email] = uid
         cursor.execute(
             "INSERT INTO users (user_id, email, password_hash, full_name, clearance_level, department, is_admin) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (email) DO NOTHING",
+            "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (email) DO UPDATE SET full_name=EXCLUDED.full_name RETURNING user_id",
             (uid, email, hash_password(pwd), name, clearance, dept, is_admin),
         )
+        user_ids[email] = cursor.fetchone()[0]
         for role_key in user_roles:
             if role_key in role_ids:
                 cursor.execute(
                     "INSERT INTO user_roles (user_id, role_id) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                    (uid, role_ids[role_key]),
+                    (user_ids[email], role_ids[role_key]),
                 )
     print(f"  ✅ Created {len(users)} users with role assignments")
 
@@ -153,12 +157,19 @@ def seed():
     total_chunks = 0
     for level, docs in all_docs.items():
         for doc_name, content in docs.items():
+            role = level_to_role[level]
+            ws = level_to_workspace[level]
+            
+            if "Finance" in doc_name:
+                role = "finance_director"
+                ws = "finance"
+                
             result = ingest_document(
                 document_name=doc_name,
                 content=content,
                 security_level=level,
-                owner_role=level_to_role[level],
-                workspace_id=workspace_ids[level_to_workspace[level]],
+                owner_role=role,
+                workspace_id=workspace_ids[ws],
                 created_by=admin_uid,
             )
             total_chunks += result.chunk_count

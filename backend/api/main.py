@@ -14,6 +14,7 @@ from backend.api.routers import (
     query_router,
     audit_router,
     workspace_router,
+    security_router,
 )
 
 app = FastAPI(
@@ -44,6 +45,7 @@ app.include_router(ingest_router)
 app.include_router(query_router)
 app.include_router(audit_router)
 app.include_router(workspace_router)
+app.include_router(security_router)
 
 
 @app.get("/", tags=["Health"])

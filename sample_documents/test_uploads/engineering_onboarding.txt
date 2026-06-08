@@ -1,0 +1,13 @@
+# Backend Engineering Onboarding
+
+Welcome to the backend engineering team!
+
+### Local Development Setup
+1. Clone the repository
+2. Install Docker and Docker Compose
+3. Run `docker compose up -d` to start the local services
+4. The API will be available at `localhost:8000`
+
+### Authentication Flow
+We use stateless JWT tokens signed with a 256-bit symmetric key.
+Tokens expire every 24 hours. The local dev secret is `dev_secret_only`, but production secrets are injected via the vault at runtime. Do not hardcode production secrets!

@@ -177,6 +177,58 @@ class BLPStateMachine:
         }
 
 
+    @classmethod
+    def load_from_database(cls):
+        """Load the current system state from the database into a BLP state machine.
+
+        This bridges the formal model with the live implementation, allowing
+        real-time verification of BLP properties against actual data.
+        """
+        from backend.models.database import get_sync_connection
+
+        sm = cls()
+        conn = get_sync_connection(user="noteagent", password="noteagent_secret")
+        cursor = conn.cursor()
+
+        # Load subjects (users with their roles)
+        cursor.execute("""
+            SELECT u.user_id, u.full_name, u.clearance_level, u.email,
+                   ARRAY_AGG(r.role_name) AS roles
+            FROM users u
+            LEFT JOIN user_roles ur ON u.user_id = ur.user_id
+            LEFT JOIN roles r ON ur.role_id = r.role_id
+            GROUP BY u.user_id, u.full_name, u.clearance_level, u.email
+        """)
+        for row in cursor.fetchall():
+            uid, name, clearance, email, roles = row
+            roles_set = set(r for r in (roles or []) if r is not None)
+            sm.add_subject(Subject(
+                id=str(uid),
+                name=name,
+                clearance=SecurityLevel(clearance),
+                roles=roles_set,
+            ))
+
+        # Load objects (distinct documents from chunks)
+        cursor.execute("""
+            SELECT DISTINCT document_name, security_level, owner_role
+            FROM document_chunks
+            ORDER BY security_level, document_name
+        """)
+        for i, row in enumerate(cursor.fetchall()):
+            doc_name, sec_level, owner_role = row
+            sm.add_object(Object(
+                id=f"doc_{i}",
+                name=doc_name,
+                classification=SecurityLevel(sec_level),
+                owner_role=owner_role,
+            ))
+
+        cursor.close()
+        conn.close()
+        return sm
+
+
 def demo_blp():
     """Demonstrate the BLP state machine with AcmeCorp scenarios."""
     sm = BLPStateMachine()

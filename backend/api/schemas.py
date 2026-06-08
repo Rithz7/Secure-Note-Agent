@@ -28,6 +28,7 @@ class LoginResponse(BaseModel):
     clearance_level: int
     department: str
     roles: list[str]
+    is_admin: bool
 
 
 class CreateUserRequest(BaseModel):
@@ -37,6 +38,9 @@ class CreateUserRequest(BaseModel):
     clearance_level: int = Field(ge=1, le=4)
     department: str
     is_admin: bool = False
+
+class SignupRequest(CreateUserRequest):
+    roles: list[str] = Field(default_factory=list)
 
 
 class AssignRoleRequest(BaseModel):
@@ -125,3 +129,74 @@ class WorkspaceResponse(BaseModel):
     workspace_name: str
     department: str
     description: Optional[str]
+
+
+class DocumentResponse(BaseModel):
+    document_name: str
+    security_level: int
+
+
+# ============================================================
+# Security Analysis Schemas
+# ============================================================
+
+class LatticeSubject(BaseModel):
+    user_id: str
+    name: str
+    clearance_level: int
+    roles: list[str]
+
+class LatticeObject(BaseModel):
+    document_name: str
+    security_level: int
+    owner_role: str
+
+class LatticeResponse(BaseModel):
+    subjects: list[LatticeSubject]
+    objects: list[LatticeObject]
+    levels: list[dict]  # [{level: 1, label: "PUBLIC"}, ...]
+
+class NoninterferenceRequest(BaseModel):
+    query: str
+    low_role: str   # e.g., "intern"
+    high_role: str  # e.g., "ceo"
+
+class NoninterferenceResult(BaseModel):
+    query: str
+    low_user: str
+    high_user: str
+    low_sources: list[SourceChunk]
+    high_sources: list[SourceChunk]
+    low_only_docs: list[str]
+    noninterference_holds: bool
+    explanation: str
+
+class VerificationResult(BaseModel):
+    simple_security_holds: bool
+    star_property_holds: bool
+    tranquility_holds: bool
+    total_subjects: int
+    total_objects: int
+    access_matrix: list[dict]  # [{subject, object, operation, granted, reason}]
+
+class SimulateRequest(BaseModel):
+    subject_email: str
+    document_name: str
+    operation: str = "read"
+
+class SimulateResult(BaseModel):
+    granted: bool
+    subject: str
+    object_name: str
+    operation: str
+    blp_check: str
+    rbac_check: str
+    reason: str
+
+class MetricsResponse(BaseModel):
+    total_queries: int
+    total_violations: int
+    violation_rate: float
+    queries_by_level: dict  # {1: count, 2: count, ...}
+    top_blocked_docs: list[dict]
+    recent_violations: list[dict]

@@ -1,0 +1,11 @@
+# 2026 Public Holiday Schedule
+
+The following dates will be observed as company holidays in the upcoming year:
+- New Year's Day: Jan 1
+- Memorial Day: May 25
+- Independence Day: July 4
+- Labor Day: September 7
+- Thanksgiving: November 26
+- Christmas Day: December 25
+
+Offices will be closed on these days. Employees required to be on-call will receive holiday pay multipliers according to standard company policy.

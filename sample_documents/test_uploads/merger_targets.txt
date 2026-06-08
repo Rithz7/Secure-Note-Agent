@@ -1,0 +1,13 @@
+# Project Titan: Acquisition Targets
+
+### Target 1: CloudSphere Inc
+- Strategic value: Fills our gap in container orchestration security.
+- Valuation: estimated $120M USD.
+- Next steps: CEO to schedule initial dinner meeting with CloudSphere founders.
+
+### Target 2: DataFortress
+- Strategic value: Direct competitor in the mid-market data loss prevention space. Acquiring them would consolidate 80% of the mid-market.
+- Valuation: estimated $85M USD.
+- Risks: Regulatory scrutiny over monopoly concerns.
+
+EXECUTIVE EYES ONLY. THIS DOCUMENT IS STRICTLY CONFIDENTIAL.

@@ -95,6 +95,14 @@ docker exec -it noteagent-backend python -m scripts.seed_database
 - **API Docs (Swagger)**: http://localhost:8000/docs
 - **API Docs (ReDoc)**: http://localhost:8000/redoc
 
+### 5. Testing the Application (For Graders)
+To test the application, we recommend using the pre-configured test accounts below. 
+You can use the brand new PDF files located in the `test_upload_files/` directory to test the automated PDF-to-DOCX converter and Row-Level Security!
+
+1. Log into the UI at `http://localhost:8501` using one of the accounts below.
+2. Navigate to **My Documents** and test uploading the PDFs from the `test_upload_files/` folder. Ensure you only upload documents at or below your assigned clearance level!
+3. Observe how your clearance level automatically restricts what you can query in the **Document Search** tab.
+
 ### Test Accounts
 
 | Account | Email | Password | Clearance |

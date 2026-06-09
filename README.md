@@ -7,9 +7,7 @@ An enterprise RAG (Retrieval-Augmented Generation) system that formally enforces
 
 ## Demo Video
 
-<video src="https://github.com/Vikhas/Secure-Note-Agent/raw/main/cis-demo.mp4" controls="controls" style="max-width: 100%;">
-  Your browser does not support the video tag.
-</video>
+https://github.com/Vikhas/Secure-Note-Agent/raw/main/cis-demo.mp4
 
 ## Architecture
 

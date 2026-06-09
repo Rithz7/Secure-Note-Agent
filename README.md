@@ -1,4 +1,4 @@
-# Note Agent — Secure RAG System with Formal Access Control
+# Information Flow and Access Control Formalization in an AI-Powered Semantic Knowledge Graph
 
 > **ECS 235B — Foundations of Computer & Information Security**  
 > Spring Quarter 2026 · UC Davis

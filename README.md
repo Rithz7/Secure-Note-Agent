@@ -5,6 +5,12 @@
 
 An enterprise RAG (Retrieval-Augmented Generation) system that formally enforces **Bell-LaPadula (BLP)** confidentiality policies and **Role-Based Access Control (RBAC)** over a semantic vector database. Prevents cross-departmental information leakage in LLM-powered note retrieval using three security checkpoints grounded in formal security theory.
 
+## Demo Video
+
+<video src="https://github.com/Vikhas/Secure-Note-Agent/raw/main/cis-demo.mp4" controls="controls" style="max-width: 100%;">
+  Your browser does not support the video tag.
+</video>
+
 ## Architecture
 
 ```
